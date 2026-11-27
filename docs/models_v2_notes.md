@@ -253,3 +253,11 @@ průměr u nuly. Nic jiného se nemění.
 Otisk dodatku N-3 (text od jeho nadpisu po značku konce): **SHA-256
 `6f5fdd759146b7c3f61961bdf1e49ccc1c3f908b6242882f8aae22df29ed5605`**. Hlídá
 ho `tests/test_corrections.py`.
+
+**Vyhodnocení okna N-3 (27. 11. 2026, popis).** 391 zkontrolovaných zápasů,
+3 003 kontrol, 144 zápasů staženo znovu (110 se změnou vstupu modelů: střely,
+pokusy, bloky za 60 minut, tresty). Podíl kontrol, po kterých se zápas stahoval
+znovu, podle stáří: 1 den 86 % (jen 14 kontrol), 2 dny 34 %, 3 dny 2,4 %,
+4–6 dní 0–0,6 %, 7–10 dní 0,9–1,8 % (změna vstupu modelů 0–0,9 %). Opravy tedy
+přicházejí hlavně druhý den, ale v 7.–10. dni neubývají; co přijde po
+10. dni, kontrola nevidí. Okno se tímto nemění (jen dalším dodatkem).

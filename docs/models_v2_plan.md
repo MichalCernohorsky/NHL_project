@@ -286,3 +286,19 @@ až od 1. listopadu; je to přísnější než plán, ne volnější.
 - Zbylých ~980 zápasů 2025-26 zůstalo u hráčů neotevřených.
 
 **Kredity:** utraceno 10 560 (hlavní kurzy), zůstatek 84 656.
+
+**Dodatek V2-2 (27. 11. 2026, před výpočtem): pravidlo potvrzení dopředu.**
+Sekce 5 stanovila jen ztrátu, ne pravidlo, podle kterého se potvrzení
+vyhodnotí; doplňuje se před prvním výpočtem (zápasů s oběma predikcemi
+a výsledkem je k dnešku 312):
+- **Vzorek:** prvních 300 zápasů od 11. 10. 2026 v pořadí (datum, id
+  zápasu), u kterých mají oba týmy uloženou predikci verze 1 i 2 a výsledek
+  na obou trzích.
+- **Ztráta** jako v sekci 4 výkladu (S-T: −ln P(počet), k obou verzí;
+  T-T: −ln P(výsledek) na 3,5 a 4,5, kalibrace obou verzí). Rozdíl v1 − v2,
+  bootstrap 95 % (seed 17, 10 000, herní dny), pro každý trh zvlášť;
+  simulace falešného poplachu a síly jako v reportu na 2025-26.
+- **Výsledek:** celý interval nad nulou = verze 2 **potvrzena**; celý pod
+  nulou = verze 2 je dopředu **horší** (návrat k verzi 1 rozhodne
+  uživatel); jinak **nerozhodnuto** a v provozu zůstává verze 2, která
+  vyhrála na 2025-26.

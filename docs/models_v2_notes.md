@@ -261,3 +261,11 @@ znovu, podle stáří: 1 den 86 % (jen 14 kontrol), 2 dny 34 %, 3 dny 2,4 %,
 4–6 dní 0–0,6 %, 7–10 dní 0,9–1,8 % (změna vstupu modelů 0–0,9 %). Opravy tedy
 přicházejí hlavně druhý den, ale v 7.–10. dni neubývají; co přijde po
 10. dni, kontrola nevidí. Okno se tímto nemění (jen dalším dodatkem).
+
+**N-4 (27. 11. 2026, se souhlasem uživatele „ano, udělej obojí"): okno kontroly
+oprav 21 dní.** Podle vyhodnocení okna výše opravy v 7.–10. dni neubývají
+(0,9–1,8 % kontrol), takže okno 10 dní některé opravy nevidí. Okno (a) z N-3
+se prodlužuje na **1 až 21 dní**; vše ostatní z N-3 platí beze změny
+(zápasy v chybě bez ohledu na stáří, nejvýš jednou denně, vyhodnocené tipy
+a tikety drží číslo z doby vyhodnocení). Cena: jen požadavky na NHL API,
+zhruba dvojnásobek kontroly oprav (asi 2 minuty denního běhu).

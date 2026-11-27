@@ -129,3 +129,12 @@ Uživatel chce k tipům kandidáta (sekce 7) zapisovat skutečný kurz Tipsportu
 proto se na kartách zápasů označí 🎯 tip, který pravidlo sekce 7 v zápase
 vybere (i u dnů před 6. 11.), a u každého tipu se ukáže jeho slíbený výnos.
 Jen zobrazení: populace, pásma, test, kandidát ani pohledy se nemění.
+
+**Dodatek E-2 (27. 11. 2026, před pohledem 2): dva tipy u téhož hráče.**
+Nalezeno při kontrole dat: u 138 dvojic (zápas, hráč) jsou hratelné tipy
+dva — ze dvou snímků kurzů téhož zápasu (ruční obnova živých kurzů); celkem
+12 zápasů, asi 2,7 % tipů. Populace sekce 3 je takové tipy nevylučovala
+a pohled 1 je započítal oba. **Hlavní výpočet zůstává podle sekce 3.** Při
+pohledu 2 se vedle něj vykáže tentýž test s jedním tipem na dvojici (z prvního
+snímku) jako kontrola citlivosti; o výsledku rozhoduje hlavní výpočet.
+Kandidáta (sekce 7) se to netýká — bere jeden tip na zápas.

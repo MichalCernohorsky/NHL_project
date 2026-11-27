@@ -228,13 +228,14 @@ def _games(conn, dates_ids):
     conn.execute("UPDATE backfill_state SET updated_at = '2026-10-10 15:00:00'")
 
 
-def test_candidates_are_live_games_1_to_10_days_old_once_a_day_and_errors(conn):
+def test_candidates_are_live_games_1_to_21_days_old_once_a_day_and_errors(conn):
     today = "2026-10-20"
+    assert corrections.WINDOW_DAYS == 21                 # amendment N-4
     _games(conn, [(1, "2026-10-20", "2026-27"),      # age 0: played today
                   (2, "2026-10-19", "2026-27"),      # 1
-                  (3, "2026-10-10", "2026-27"),      # 10
-                  (4, "2026-10-09", "2026-27"),      # 11: too old
-                  (5, "2026-10-01", "2026-27"),      # old, but attempts in error
+                  (3, "2026-09-29", "2026-27"),      # 21
+                  (4, "2026-09-28", "2026-27"),      # 22: too old
+                  (5, "2026-09-20", "2026-27"),      # old, but attempts in error
                   (6, "2026-10-15", "2026-27"),      # already checked today
                   (7, "2026-10-15", "2026-27"),      # checked today, but the download failed
                   (8, "2026-10-18", "2026-27"),      # box score downloaded today
@@ -247,7 +248,7 @@ def test_candidates_are_live_games_1_to_10_days_old_once_a_day_and_errors(conn):
     corrections.record(conn, 6, "2026-10-19T11:30:00+00:00", 4, "same", [])
     corrections.record(conn, 7, "2026-10-20T11:30:00+00:00", 5, "error", [], "ReadTimeout")
     got = [(r["game_id"], r["age_days"]) for r in corrections.candidates(conn, ["2026-27"], today)]
-    assert got == [(5, 19), (3, 10), (7, 5), (2, 1)]
+    assert got == [(5, 30), (3, 21), (7, 5), (2, 1)]
 
 
 # ------------------------------------------------------------------ settlement
@@ -314,5 +315,6 @@ def test_the_daily_run_checks_corrections_before_the_box_scores():
 
 
 def test_the_window_is_the_one_of_the_amendment():
-    assert corrections.WINDOW_DAYS == 10
-    assert "1 až 10 dní" in NOTES.read_text()
+    text = NOTES.read_text()
+    assert corrections.WINDOW_DAYS == 21                         # amendment N-4 replaced N-3's 10 days
+    assert "1 až 10 dní" in text and "**N-4 (27. 11. 2026" in text and "1 až 21 dní" in text

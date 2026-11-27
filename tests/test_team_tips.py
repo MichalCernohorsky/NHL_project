@@ -224,4 +224,12 @@ def test_daily_workflow_builds_team_tips_after_player_tips():
     names = [s.get("name") for s in wf["jobs"]["daily"]["steps"]]
     assert names.index("Tipy dne a vyhodnoceni") < names.index("Tymove trhy") < names.index("Ulozeni databaze")
     crons = [c["cron"] for c in (wf[True] if True in wf else wf["on"])["schedule"]]
-    assert all(int(c.split()[1]) >= 11 for c in crons) and len(crons) >= 5     # not before 11:30 UTC
+    assert min(int(c.split()[1]) for c in crons) >= 8 and len(crons) >= 5
+    # before 11:30 UTC only data and team predictions: odds and player tips wait (docs/cloud.md)
+    steps = {s.get("name"): s for s in wf["jobs"]["daily"]["steps"]}
+    clock = steps["Je uz 11:30 UTC"]
+    assert "1130" in clock["run"] and clock["id"] == "clock"
+    for name in ("Zivy snimek kurzu pro tipy", "Tipy dne a vyhodnoceni"):
+        assert steps[name]["if"] == "steps.clock.outputs.full == 'true'"
+        assert names.index("Je uz 11:30 UTC") < names.index(name)
+    assert "if" not in steps["Tymove trhy"]

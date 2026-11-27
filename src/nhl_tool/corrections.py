@@ -24,7 +24,7 @@ from pathlib import Path
 from . import attempts, boxscore, pbp, penalties
 from .db import set_state
 
-WINDOW_DAYS = 10                  # amendment N-3: chosen without a measurement
+WINDOW_DAYS = 21                  # amendment N-4 (27. 11. 2026); N-3 had 10 without a measurement
 GAME_TASKS = ("boxscore", "pbp", "penalties", "attempts")
 ERROR_TASKS = ("pbp", "penalties", "attempts")
 REG_SKATER = (("sog_reg", "sog_reg"), ("blocked_shots_reg", "blk_reg"))    # column, pbp count

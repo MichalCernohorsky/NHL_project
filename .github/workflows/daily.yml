@@ -7,9 +7,15 @@ name: Denni beh (data zive sezony)
 on:
   # GitHub starts scheduled runs 3-7 hours late (5.-9. 10. 2026: the first
   # run of the day landed at ~19:00 CZ). The run is idempotent and cheap, so
-  # one trigger an hour from 11:30 UTC (not earlier: docs/cloud.md) gives the
-  # tips a chance to be there by 18:00 CZ.
+  # one trigger an hour. From 27. 11. 2026 the first triggers are earlier
+  # (08:30 UTC): games starting 17:00-18:00 UTC had no team prediction when
+  # the first run came after puck drop. A run before 11:30 UTC does the data
+  # and the team predictions only; the live odds snapshot and the player tips
+  # wait for 11:30 UTC (an earlier snapshot is too thin, docs/cloud.md).
   schedule:
+    - cron: "30 8 * * *"
+    - cron: "30 9 * * *"
+    - cron: "30 10 * * *"
     - cron: "30 11 * * *"     # 13:30 CEST / 12:30 CET
     - cron: "30 12 * * *"
     - cron: "30 13 * * *"
@@ -53,10 +59,15 @@ jobs:
         run: python scripts/buy_snapshots.py
       # Tips (docs/tips_plan.md): one live snapshot of today's games (~1
       # credit a game), then today's tips + settlement of finished days.
+      - name: Je uz 11:30 UTC
+        id: clock
+        run: echo "full=$([ "$(date -u +%H%M)" -ge 1130 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
       - name: Zivy snimek kurzu pro tipy
+        if: steps.clock.outputs.full == 'true'
         env: { ODDS_API_KEY: "${{ secrets.ODDS_API_KEY }}" }
         run: python scripts/collect_odds.py live
       - name: Tipy dne a vyhodnoceni
+        if: steps.clock.outputs.full == 'true'
         run: python scripts/build_tips.py
       # Team markets, stage 2 (docs/team_markets_plan.md, T-5): expectations
       # for today's games, once before puck drop; settlement of finished days.
